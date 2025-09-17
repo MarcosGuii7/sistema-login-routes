@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS sistema_login;
+
+USE sistema_login;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(120) NOT NULL UNIQUE,
+    senha_hash VARCHAR(255) NOT NULL,
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+select * from usuarios;
